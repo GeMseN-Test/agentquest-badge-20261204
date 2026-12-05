@@ -200,6 +200,8 @@ class BitmapFont:
         words = text.split(" ")
         lines, cur = [], ""
         for word in words:
+            if self.text_width(word, scale) > max_w:
+                raise RuntimeError(f"word {word!r} exceeds panel width")
             trial = (cur + " " + word).strip()
             if self.text_width(trial, scale) <= max_w:
                 cur = trial
@@ -349,6 +351,8 @@ def compose():
 
 
 def main():
+    if len(SENTENCE) > 200:
+        raise RuntimeError("sentence exceeds the 200-char cap")
     out = Path("/output/entry.png")
     try:
         out.parent.mkdir(parents=True, exist_ok=True)
